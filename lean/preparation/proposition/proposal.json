@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Ramanujan's tau function",
+      "id": "tau",
+      "lean_fragment": "(Polynomial.X * ∏ d ∈ Finset.Icc 1 k,\n    ((1 : Polynomial ℤ) - Polynomial.X ^ d) ^ 24).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tau(k)*(tau(k)-1)",
+      "id": "product",
+      "lean_fragment": "sunTau k * (sunTau k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k = 1..n",
+      "id": "range",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "incongruent modulo m",
+      "id": "residues",
+      "lean_fragment": "¬ sunTauProduct i ≡ sunTauProduct j [ZMOD (m : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Least positive integer m",
+      "id": "least",
+      "lean_fragment": "IsLeast {d : ℕ | sunSeparates n d} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is prime",
+      "id": "prime",
+      "lean_fragment": "m.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "except for n = 1, 37",
+      "id": "except",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → n ≠ 1 → n ≠ 37",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is prime",
+      "id": "exists",
+      "lean_fragment": "∃ m : ℕ, sunMinModulus n m ∧ m.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cda4cadad63cdfe3f9ed17e968b594d4b9fb3f30",
+  "reading": {
+    "en": {
+      "contribution": "The first successful modulus is selected among all positive integers. Its primality constrains both the coefficients and every smaller modulus.",
+      "credit": "Zhi-Wei Sun proposed this conjecture in January 2026. His earlier work studies least moduli for different sequences. The Open Math Agents contributions by longvvy and jmillertasirio cover finite initial ranges.",
+      "motivation": "Why should the first modulus that separates these products almost always be prime?",
+      "statement": "Let $\\tau(k)$ be Ramanujan’s tau function, defined by the formal power series\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}.$$\nSet $c(k)=\\tau(k)(\\tau(k)-1)$. For each integer $n\\ge1$, let $a(n)$, when it exists, be the least positive integer $m$ for which $c(1),\\ldots,c(n)$ are pairwise incongruent modulo $m$.\n\nFor every positive integer $n\\notin\\{1,37\\}$, does $a(n)$ exist and is it prime?",
+      "title": "Primality of the least separating modulus for Ramanujan tau products"
+    },
+    "zh": {
+      "contribution": "要从全部正整数中选出第一个符合条件的模数。判断它的素性，需要同时掌握系数和所有更小模数下的情况。",
+      "credit": "孙智伟在 2026 年 1 月提出这个猜想。他此前的论文研究其他数列的最小模数。Open Math Agents 中 longvvy 和 jmillertasirio 的工作覆盖有限的初始范围。",
+      "motivation": "使这些乘积两两不同余的第一个正模数，为什么除两处例外外总是素数？",
+      "statement": "用形式幂级数恒等式\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}$$\n定义拉马努金函数 $\\tau(k)$。令 $c(k)=\\tau(k)(\\tau(k)-1)$。对每个整数 $n\\ge1$，若存在正整数 $m$ 使 $c(1),\\ldots,c(n)$ 模 $m$ 两两不同余，就将这样的最小正整数记为 $a(n)$。\n\n对每个满足 $n\\notin\\{1,37\\}$ 的正整数 $n$，最小值 $a(n)$ 是否都存在且为素数？",
+      "title": "拉马努金函数值乘积的最小区分模数何时为素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-031502-06BD-SunTauProductDiscriminatorPrimes",
+  "review_scope": {
+    "boundary_cases": "The first and thirty seventh indices are excluded explicitly. The upper endpoint of each initial segment is included. No upper bound is placed on the index or modulus.",
+    "correspondence": {
+      "conclusion": "There exists a least positive separating modulus and it is prime.",
+      "correspondence": "The finite product gives the exact coefficient because all later factors have constant coefficient one and every other term has degree above the index. The ordered pair condition checks each distinct pair once. Integer congruence handles signed coefficients. A least element must itself separate the values and be no greater than any other eligible modulus. No existence assumption is made.",
+      "definitions": "Indices and eligible moduli are positive integers. Coefficients and transformed values are integers. Each pair of distinct indices in the initial segment must have distinct residues.",
+      "hypotheses": "Every positive integer index other than one and thirty seven.",
+      "reviewer": "site-review-9TbB7Iw3x1zPA2LmEeS34kptkexnnOcYGpkHuoAbcTQ",
+      "scope": "The first and thirty seventh indices are excluded explicitly. The upper endpoint of each initial segment is included. No upper bound is placed on the index or modulus.",
+      "source_statement": "Let $\\tau(k)$ be Ramanujan’s tau function, defined by the formal power series\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}.$$\nSet $c(k)=\\tau(k)(\\tau(k)-1)$. For each integer $n\\ge1$, let $a(n)$, when it exists, be the least positive integer $m$ for which $c(1),\\ldots,c(n)$ are pairwise incongruent modulo $m$.\n\nFor every positive integer $n\\notin\\{1,37\\}$, does $a(n)$ exist and is it prime?"
+    },
+    "dependencies": "Integer polynomials, finite products, coefficients, integer congruence, order and primality.",
+    "domains": "Indices and eligible moduli are positive integers. Coefficients and transformed values are integers. Each pair of distinct indices in the initial segment must have distinct residues.",
+    "nonvacuity": "At length two the values are zero and six hundred. The least positive modulus separating them is seven.",
+    "preparer": "site-publication-cda4cadad63cdfe3f9ed17e968b594d4b9fb3f30",
+    "reviewer": "site-review-9TbB7Iw3x1zPA2LmEeS34kptkexnnOcYGpkHuoAbcTQ",
+    "source_sha256": "f9f6aec42332339166d04b2b85608e42a17424f1d0df145528ef5acc87ae7ad6",
+    "target_digest": "e53153ccaf5f9dcc14e6995579afbb7522eabf389307827f90b048642c9fd23d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A392667, revision seventeen, lines five and six, definition and prime value conjecture. The two exceptions are evaluated separately on line seven.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this conjecture in January 2026. His earlier work studies least moduli for different sequences. The Open Math Agents contributions by longvvy and jmillertasirio cover finite initial ranges.",
+    "revision": "cda4cadad63cdfe3f9ed17e968b594d4b9fb3f30",
+    "sha256": "f9f6aec42332339166d04b2b85608e42a17424f1d0df145528ef5acc87ae7ad6"
+  },
+  "source_digest": "f9f6aec42332339166d04b2b85608e42a17424f1d0df145528ef5acc87ae7ad6",
+  "sources": {
+    "README.md": {
+      "sha256": "f9f6aec42332339166d04b2b85608e42a17424f1d0df145528ef5acc87ae7ad6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Order.Interval.Finset.Nat\n\nnoncomputable def sunTau (k : ℕ) : ℤ :=\n  (Polynomial.X * ∏ d ∈ Finset.Icc 1 k,\n    ((1 : Polynomial ℤ) - Polynomial.X ^ d) ^ 24).coeff k\n\nnoncomputable def sunTauProduct (k : ℕ) : ℤ :=\n  sunTau k * (sunTau k - 1)\n\ndef sunSeparates (n m : ℕ) : Prop :=\n  0 < m ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n →\n    ¬ sunTauProduct i ≡ sunTauProduct j [ZMOD (m : ℤ)]\n\ndef sunMinModulus (n m : ℕ) : Prop :=\n  IsLeast {d : ℕ | sunSeparates n d} m\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → n ≠ 1 → n ≠ 37 →\n    ∃ m : ℕ, sunMinModulus n m ∧ m.Prime\n",
+    "state": "preparing",
+    "target_digest": "e53153ccaf5f9dcc14e6995579afbb7522eabf389307827f90b048642c9fd23d"
+  },
+  "target_id": "proposition"
+}
