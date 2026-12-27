@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The leading factor X makes the first coefficient one and the constant coefficient zero.",
+      "clause": "tau",
+      "conclusion": "Terms starting above the coefficient index cannot change that coefficient.",
+      "definitions": "The coefficient of degree k in X times the truncated discriminant product is tau of k.",
+      "dependencies": "A000594 supplies the generating function and Manyama's matching convolution recurrence.",
+      "hypotheses": "The product has integer coefficients and exponent twenty four on every factor.",
+      "nonvacuity": "The exact product gives coefficients one, negative twenty four and two hundred fifty two.",
+      "quantifiers": "Each positive coefficient index uses its own finite product through that index.",
+      "scope_and_credit": "Sun's definition refers to Ramanujan's coefficient sequence rather than introducing a new tau function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two transformed values are zero and six hundred, in that order.",
+      "clause": "product",
+      "conclusion": "This gives the exact integer sequence to be reduced modulo the proposed separator.",
+      "definitions": "Multiply the tau coefficient by that same signed coefficient decreased by one.",
+      "dependencies": "The transformed product uses only the tau coefficient and integer subtraction and multiplication.",
+      "hypotheses": "Tau is taken in the integers, so the negative second coefficient is retained.",
+      "nonvacuity": "The first two products are distinct as integers and their residues differ modulo seven.",
+      "quantifiers": "The transformed integer is computed individually for each positive index in the prefix.",
+      "scope_and_credit": "Line five defines precisely the transformed values and line ten exemplifies their signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is legal and separates the length-one prefix with no pair test.",
+      "clause": "positive",
+      "conclusion": "Zero cannot be a separator under the target even for a vacuous one-element prefix.",
+      "definitions": "The leading strict inequality in sunSeparates expresses a positive modulus.",
+      "dependencies": "The positivity conjunct precedes the universal integer congruence checks.",
+      "hypotheses": "The integer modulus comes from a natural number already assumed strictly positive.",
+      "nonvacuity": "The second prefix is separated by seven, which meets the positivity condition.",
+      "quantifiers": "Every witness and every competitor is tested within the positive natural moduli.",
+      "scope_and_credit": "This is the least positive modulus convention of line five, including the unit modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one no two increasing eligible indices exist, while length two tests only one pair.",
+      "clause": "range",
+      "conclusion": "Every distinct pair in the stated prefix is checked through exactly one orientation.",
+      "definitions": "The inequalities select one representative of each unordered pair in the prefix.",
+      "dependencies": "Symmetry of integer congruence justifies keeping only increasing pairs.",
+      "hypotheses": "The first index is positive, precedes the second, and the second is at most n.",
+      "nonvacuity": "Length two tests indices one and two, giving a genuine comparison.",
+      "quantifiers": "The inner universal variables are two natural indices in the increasing order.",
+      "scope_and_credit": "The range on line five is the full initial segment, with no omitted index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residues of zero and six hundred differ modulo seven but agree modulo six.",
+      "clause": "residues",
+      "conclusion": "Exactly the moduli for which all residues are pairwise distinct satisfy the condition.",
+      "definitions": "The condition negates integer modular equivalence of the two transformed coefficients.",
+      "dependencies": "Int.ModEq expresses equality of integer residues and accepts negative input products as well.",
+      "hypotheses": "Both indices satisfy the prefix ordering and the integer modulus comes from a positive natural.",
+      "nonvacuity": "Modulo seven the length-two pair gives residues zero and five in exact calculation.",
+      "quantifiers": "One modulus is used to compare the transformed values at every eligible pair of indices.",
+      "scope_and_credit": "This is the pairwise incongruence in line five, with the worked comparison in line ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Minimizing the singleton-prefix case yields one, so restricting the modulus to primes would be wrong.",
+      "clause": "least",
+      "conclusion": "A successful witness cannot be selected if any smaller positive modulus also separates.",
+      "definitions": "IsLeast includes membership and a lower bound within the set of all eligible moduli.",
+      "dependencies": "Well ordering supplies uniqueness of any least natural member once existence is established.",
+      "hypotheses": "Each candidate in the comparison set satisfies the same positive modular separation predicate.",
+      "nonvacuity": "For the two-entry prefix, one through six divide six hundred and seven does not.",
+      "quantifiers": "The chosen modulus is compared to every natural element of the whole separator set.",
+      "scope_and_credit": "Line five explicitly describes the minimum over all positive candidates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values one and six hundred twenty five are treated separately as the source requires.",
+      "clause": "prime",
+      "conclusion": "The formula excludes minima that are composite at the specified nonexceptional indices.",
+      "definitions": "Nat.Prime expresses ordinary natural primality of the selected minimum.",
+      "dependencies": "The claim depends on integer coefficient separation and leastness rather than an existence of any prime.",
+      "hypotheses": "The witness is already least over all positive moduli, before primality is tested.",
+      "nonvacuity": "The minimum seven at index two is one concrete positive prime case.",
+      "quantifiers": "Primality is a conclusion about the least modulus at each eligible nonexceptional index.",
+      "scope_and_credit": "The conjecture and its checked range are credited to Zhi-Wei Sun on lines six and seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One and thirty seven are excluded; two and thirty eight remain in scope.",
+      "clause": "except",
+      "conclusion": "All other positive indices still carry the existence and prime-minimum conclusion.",
+      "definitions": "The two inequalities cut out source indices rather than values of the modulus.",
+      "dependencies": "Line seven explains why the two index exceptions are compatible with the prime conjecture.",
+      "hypotheses": "The exclusions are separate from positivity and do not restrict the set over which minimization occurs.",
+      "nonvacuity": "The two excluded minima have explicit independently checked values from the finite prefix.",
+      "quantifiers": "The universal natural index is positive and excludes exactly one and thirty seven.",
+      "scope_and_credit": "The index exemptions are part of Sun's open claim in line six of revision seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible index is two and its witnessed minimum is seven.",
+      "clause": "exists",
+      "conclusion": "The formula entails existence of a minimum and primality of that very minimum together.",
+      "definitions": "The conjunction pairs leastness within the separator set and ordinary natural primality.",
+      "dependencies": "The existential supplies actual existence even if an initial coefficient list could have a repetition.",
+      "hypotheses": "The outer positivity and both exceptional index exclusions are needed for this claim.",
+      "nonvacuity": "A finite witness at two illustrates the statement without implying the unbounded conjecture.",
+      "quantifiers": "Every eligible natural index must have a natural modulus witness, chosen separately for that index.",
+      "scope_and_credit": "The existence and primality are the content of the least-value conjecture in lines five and six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5427a45e741899401a5a50e6a1ca34336b204b4d091ff6ad69787478fbe4963c",
+  "repository": "lean4human/L4H-20261227-031502-06BD-SunTauProductDiscriminatorPrimes",
+  "reviewer_operation": "site-review-9TbB7Iw3x1zPA2LmEeS34kptkexnnOcYGpkHuoAbcTQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit follows the coefficient definition, integer product, positive modulus, every pair in the prefix and leastness among all separators. It checks the nonexceptional domain and the joint existence and primality conclusion.",
+  "source_digest": "f9f6aec42332339166d04b2b85608e42a17424f1d0df145528ef5acc87ae7ad6",
+  "target_id": "proposition"
+}
